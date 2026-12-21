@@ -170,6 +170,7 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let seen=cards.some(card=>'#'+card.id===location.hash), spinning=false, effects=[];
   function endMotion(){
+    scrollObserver?.disconnect();
     effects.forEach(anim=>anim.cancel());
     effects=[];
     spinning=false;
@@ -179,6 +180,48 @@
     const anim=el.animate(frames,{fill:'backwards',...options});
     effects.push(anim);
     return anim;
+  }
+  let scrollObserver;
+  function scrollEntrance(){
+    seen=true;
+    section.classList.remove('em-espera');
+    if(reduced.matches)return;
+    const easing='cubic-bezier(.2,.75,.2,1)';
+    const text=title.textContent;
+    title.setAttribute('aria-label',text);
+    title.replaceChildren(...Array.from(text,(letter,i)=>{
+      const glyph=document.createElement('span');
+      glyph.textContent=letter;
+      glyph.style.display='inline-block';
+      glyph.setAttribute('aria-hidden','true');
+      animate(glyph,[
+        {transform:'translateY(.78em) skewX(-9deg)',clipPath:'inset(0 0 100% 0)',opacity:0},
+        {transform:'translateY(0) skewX(0deg)',clipPath:'inset(-10%)',opacity:1}
+      ],{delay:i*44,duration:395,easing});
+      return glyph;
+    }));
+    // A fileira só inicia o movimento ao entrar na tela, mesmo em rolagem lenta.
+    const queue=cards.filter(card=>!card.inert).map(card=>{
+      const distance=Math.abs(Number(card.style.getPropertyValue('--d')));
+      const anim=animate(card,[
+        {translate:'calc(-50% + var(--d)*var(--passo)) 105%',opacity:0},
+        {opacity:1,offset:.32},
+        {translate:'calc(-50% + var(--d)*var(--passo)) 0',opacity:1}
+      ],{duration:620,delay:distance*75,easing});
+      anim.pause();
+      return anim;
+    });
+    const controls=animate(section.querySelector('.controle'),[{opacity:0},{opacity:1}],{delay:440,duration:340});
+    controls.pause();
+    scrollObserver=new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting)return;
+      scrollObserver.disconnect();
+      spinning=true;
+      queue.forEach(anim=>anim.play());
+      controls.onfinish=endMotion;
+      controls.play();
+    },{threshold:.04});
+    scrollObserver.observe(pile);
   }
   function entrance(label, navigate){
     const revealSection=()=>{
@@ -238,7 +281,7 @@
       seen=true;
       return;
     }
-    entrance();
+    scrollEntrance();
   }
   window.addEventListener('scroll',checkSection,{passive:true});
   window.addEventListener('hashchange',()=>{
@@ -284,4 +327,3 @@
   document.fonts.ready.then(update);
   reveal();
 })();
-

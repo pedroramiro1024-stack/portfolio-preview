@@ -12,11 +12,12 @@
   const voices = new Set();
   function showState(){
     gate.hidden = !enabled || ctx.state === 'running';
+    if(ctx.state==='running')window.dispatchEvent(new Event('audio-pronto'));
     control.setAttribute('aria-pressed',String(enabled));
     control.querySelector('span').textContent = enabled ? 'Som on' : 'Som off';
   }
   function unlock(event){
-    if(event?.target===gate || event?.target?.closest?.("#som"))return;
+    if(gate.contains(event?.target||null) || event?.target?.closest?.("#som"))return;
     if(enabled && ctx.state !== 'running') ctx.resume().catch(showState);
   }
   ctx.onstatechange = showState;
@@ -80,12 +81,16 @@
     if(ctx.state!=='running')return;
     while(next<cues.length && elapsed>=cues[next][0]){
       const [at,a,b,d]=cues[next++];
-      if(elapsed-at<300)pulse(a,b,d,.21);
+      if(elapsed-at<300){
+        pulse(a,b,d,.21);
+        // Médios audíveis também nos alto-falantes do celular.
+        pulse(a*2.4,b*2.4,d*.72,.075);
+      }
     }
   };
   gate.onclick=async()=>{
-    await ctx.resume();
-    if(document.documentElement.classList.contains('intro-on')) window.reiniciarComAudio?.();
+    try{ await ctx.resume(); showState(); }catch{ showState(); }
+
   };
   document.querySelector('.arte button').addEventListener('giro',()=>{
     pulse(294,440,.4,.045);
@@ -108,8 +113,3 @@
 
   });
 })();
-
-
-
-
-

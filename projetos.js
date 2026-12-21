@@ -150,7 +150,8 @@
    animations.push(node.animate(keys,{duration,delay,easing,fill:'both'}));
  }
  function finish(){
-   if(!running)return;
+   if(!running&&!root.classList.contains("aguarda-som"))return;
+   root.classList.remove("aguarda-som");
    running=false;
    window.audioIntro?.(-1);
    clearTimeout(watch);
@@ -164,6 +165,7 @@
  }
  function begin(){
    if(running||motion.matches)return;
+   root.classList.remove('aguarda-som');
    running=true;initialWidth=innerWidth;
    root.classList.add('intro-on');
    window.scrollTo({top:0,behavior:'instant'});
@@ -208,17 +210,22 @@
    }
    frame=requestAnimationFrame(tick);
  }
- window.reiniciarComAudio=()=>{finish();begin()}; skip.onclick=finish;
+ skip.onclick=finish;
  window.addEventListener('keydown',e=>{if(e.key==='Escape')finish()});
  window.addEventListener('hashchange',finish);
  let initialWidth=innerWidth;
  window.addEventListener('resize',()=>{if(Math.abs(initialWidth-innerWidth)>40)finish()});
  motion.addEventListener('change',finish);
 
- if(root.classList.contains('intro-on'))begin();
+ if(root.classList.contains('intro-on')){
+   if(document.querySelector('#ouvir').hidden)begin();
+   else{
+     root.classList.add('aguarda-som');
+     main.inert=true;
+     window.addEventListener('audio-pronto',()=>{
+       if(root.classList.contains('aguarda-som'))begin();
+     },{once:true});
+   }
+ }
  clearTimeout(window.introGuard);
 })();
-
-
-
-

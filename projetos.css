@@ -284,3 +284,15 @@ dialog[data-case=ultimo] .previa img{object-fit:cover}
 
 
 
+.seta{display:inline-block;width:1em;height:1em;vertical-align:-.12em;fill:none;stroke:var(--y);stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
+.setas button:hover .seta{stroke:currentColor}
+.chamada .seta{width:1.16em;height:1.16em;stroke-width:2.4}
+#abertura #ouvir{display:none}
+.aguarda-som #abertura #ouvir:not([hidden]){
+ display:flex;align-items:center;gap:.8em;position:relative;inset:auto;
+ font:300 clamp(15px,1.6vw,24px) Science;text-transform:uppercase;
+ border:2px solid var(--y);padding:1.15em 1.5em;color:var(--y)
+}
+.aguarda-som #abertura #ouvir:hover{color:var(--bg);background:var(--y)}
+#ouvir svg{width:1em;height:1em}
+.aguarda-som #abertura :is(div,i){display:none}

@@ -1,0 +1,37 @@
+/* A faixa entra em bloco. A aba acompanha o ponteiro em um eixo independente. */
+.faixa{perspective:1100px}
+.faixa::before{
+ translate:var(--posicao,52vw) 0;
+ transition:translate .42s var(--out);
+ transform-origin:bottom;
+ animation:abrirAba .42s .62s var(--out) both
+}
+.faixa span{transition:transform .2s var(--out)}
+.faixa i{transition:none;animation:girar 18s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+
+@keyframes abrirAba{from{transform:scaleY(.05);opacity:0}}
+@media(hover:hover) and (pointer:fine){
+ .faixa:hover::before{transition-duration:.18s}
+ .faixa a:hover b{transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .faixa::before{animation:none;transition:none}
+ .faixa a:hover b{transform:none}
+}
+.arte canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.arte .pronta .simbolo{visibility:hidden;animation:none}
+
+@media(prefers-reduced-motion:no-preference){
+ .faixa a{transform-origin:50% 85%;backface-visibility:hidden}
+ .faixa .aguardando{opacity:0;pointer-events:none}
+ .faixa .entrando{animation:virarAtalho .64s calc(var(--ordem-entrada)*85ms) var(--out) backwards}
+
+}
+@keyframes virarAtalho{
+ from{opacity:0;transform:translate3d(0,48px,-120px) rotateX(-73deg) rotateY(12deg)}
+ 55%{opacity:1}
+ 78%{transform:translate3d(0,-3px,0) rotateX(4deg)}
+ to{opacity:1;transform:none}
+}
+

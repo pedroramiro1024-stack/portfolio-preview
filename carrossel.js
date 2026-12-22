@@ -176,6 +176,7 @@
     effects.forEach(anim=>anim.cancel());
     effects=[];
     spinning=false;
+    pile.classList.remove('troca-direta');
     document.querySelector('.cortina')?.remove();
   }
   function animate(el,frames,options){
@@ -232,6 +233,7 @@
     };
     seen=true;
     endMotion();
+    const direct=mobile.matches && Boolean(label);
     if(reduced.matches){revealSection();return}
     spinning=true;
     const overlay=document.createElement('div');
@@ -246,16 +248,17 @@
     const rise=animate(overlay,[{transform:'translateY(100%)'},{transform:'translateY(0)'}],
       {duration:235,easing:'cubic-bezier(.48,0,.18,1)'});
     rise.onfinish=()=>{
+      if(direct)pile.classList.add('troca-direta');
       revealSection();
-      spinCards();
+      if(!direct)spinCards();
       animate(overlay,[{transform:'translateY(0)'},{transform:'translateY(-101%)'}],
-        {duration:285,delay:365,easing:'cubic-bezier(.68,0,.33,1)'}).onfinish=()=>overlay.remove();
+        {duration:285,delay:365,easing:'cubic-bezier(.68,0,.33,1)'}).onfinish=()=>{if(direct)endMotion();else overlay.remove()};
     };
     animate(word,[
       {transform:'translateY(65%) skewX(-8deg)',clipPath:'inset(100% 0 0 0)'},
       {transform:'none',clipPath:'inset(0)'}
     ],{delay:170,duration:200,easing});
-    animate(title,[{opacity:0,transform:'translateX(-1em)'},{opacity:1,transform:'none'}],{duration:450,delay:650,easing});
+    if(!direct)animate(title,[{opacity:0,transform:'translateX(-1em)'},{opacity:1,transform:'none'}],{duration:450,delay:650,easing});
     function spinCards(){
     cards.filter(card=>!card.inert).forEach(card=>{
       const offset=Number(card.style.getPropertyValue('--d'));

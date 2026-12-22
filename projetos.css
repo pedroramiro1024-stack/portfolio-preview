@@ -330,3 +330,9 @@ dialog[data-case=ultimo] .previa img{object-fit:cover}
  #inicio .descer svg{width:12vw}
  #inicio .palco nav a{display:grid;place-items:center;min-height:44px}
 }
+@media(max-width:820px){
+ #sobre{padding-bottom:calc(9.4svh + 4vw)}
+ #projetos>.linha{margin-top:0}
+ .pilha.troca-direta .case,.pilha.troca-direta .case .cena,
+ .pilha.troca-direta .case .copy small{transition:none}
+}

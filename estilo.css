@@ -35,8 +35,9 @@ h1 span+span b{animation-delay:95ms}
 .trilho:before,.texto h2:before{content:"";flex:1;height:max(2px,.18vw);background:currentColor;margin-right:.36vw}
 .trilho i{width:2.46vw;aspect-ratio:1;animation:girar 18s linear infinite;background:currentColor;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
 #sobre{padding:10vw 0 5vw}
-#sobre .trilho{margin-top:14.8vw;flex-direction:row-reverse}
-#sobre .trilho:before{margin:0 0 0 .36vw}
+#projetos .trilho{margin:0 auto 0 1.6vw;gap:.65vw}
+#projetos .trilho i{width:min(2.6vw,46px)}
+#projetos .trilho:before{display:none}
 .bio{display:grid;grid-template-columns:50% 43.75%;justify-content:space-between;align-items:center}
 .retrato{position:relative;width:37vw;margin-left:2.05vw}
 .retrato img{display:block;width:100%;height:auto;clip-path:polygon(0 0,91% 0,100% 9%,100% 100%,0 100%)}
@@ -82,7 +83,11 @@ a:hover{color:var(--y)}
  .palco nav{font-size:3.18vw}
  .trilho{gap:1.6vw}
  .trilho i{width:5vw}
- #sobre > .trilho{display:none}
+ #projetos .linha a{white-space:nowrap}
+ @media(max-width:520px){
+  #projetos>.linha>h2:first-child{font-size:6.65vw}
+  #projetos>.linha a[href]{font-size:min(12px,3.1vw)}
+ }
  .bio{grid-template-columns:100%;row-gap:15vw}
  .retrato{width:82%;margin-left:5%}
  .texto h2{font-size:6.5vw;gap:3vw}

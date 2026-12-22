@@ -75,13 +75,14 @@ a:hover{color:var(--y)}
  #inicio,#sobre,#contatos{margin-inline:6%}
  #inicio{padding-top:8vw}
  header{font-size:3vw}
- .palco{height:auto;flex-direction:column;gap:6vw;padding:13vw 0 9vw}
+ .palco{height:auto;min-height:calc(96svh - 16vw);flex-direction:column;justify-content:space-evenly;gap:4vw;padding:6vw 0 4vw}
  .titulo,.palco nav{width:100%}
- h1{font-size:8.3vw}
- .arte{width:min(64vw,40svh)}
+ h1{font-size:8.75vw}
+ .arte{width:min(94vw,49svh);flex-shrink:0}
  .palco nav{font-size:3.18vw}
  .trilho{gap:1.6vw}
  .trilho i{width:5vw}
+ #sobre > .trilho{display:none}
  .bio{grid-template-columns:100%;row-gap:15vw}
  .retrato{width:82%;margin-left:5%}
  .texto h2{font-size:6.5vw;gap:3vw}
@@ -162,4 +163,3 @@ a:hover{color:var(--y)}
 .retrato button{position:absolute;z-index:2;background:none;border:none;padding:0;cursor:pointer}
 .retrato .vire{inset:0}
 .retrato .lance{width:30%;aspect-ratio:1;border-radius:50%;left:94.5%;top:91.5%;translate:-50% -50%}
-

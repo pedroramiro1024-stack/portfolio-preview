@@ -24,7 +24,8 @@ header{animation:aparecer .48s var(--out)}
 .ficha :is(dt,dd){margin:0;border-top:1px solid var(--line);padding:14px 0}
 dt,.copy small,.passos a:last-child,.linha span,dialog a{color:var(--y)}
 #projetos{padding:0 var(--g) 7vw;overflow:clip}
-#projetos>.linha{margin-bottom:max(72px,6vw)}
+#projetos>.linha{margin-bottom:clamp(26px,3vw,54px)}
+#projetos>.faixa{margin:0 0 max(76px,6vw)}
 .case{position:relative;width:min(61%,780px,86svh);perspective:1600px;scroll-margin-top:12vh;--ang:6deg}
 .case:nth-of-type(odd){margin-left:auto;--ang:-6deg}
 .case+.case{margin-top:clamp(76px,9vw,155px)}
@@ -94,7 +95,8 @@ dialog[data-case=galeria] .cena{grid-template-columns:62% 38%}
  .ficha h3{font-size:9vw}
  .ficha dl{grid-template-columns:32% 68%;font-size:14px}
  #projetos{padding-bottom:90px}
- #projetos>.linha{margin:32px 0 64px}
+ #projetos>.linha{margin:22px 0 26px}
+ #projetos>.faixa{margin-bottom:70px}
  .case{width:96%;--ang:4deg}
  .case:nth-of-type(odd){--ang:-4deg}
  .case .cena,dialog .cena{display:flex;flex-direction:column-reverse;align-items:stretch}
@@ -204,8 +206,8 @@ dialog button:focus-visible{outline-color:var(--y);outline-offset:-2px}
 .setas button{color:inherit;background:none;border:1px solid currentColor;width:54px;height:44px;cursor:pointer;font-size:26px}
 .setas button:hover{background:var(--y);color:var(--bg)}
 @media(max-width:820px){
- .pilha{--w:68vw;--passo:24vw}
- .pilha .case.puxado .cena{left:calc(var(--d)*-24vw)}
+ .pilha{--w:80vw;--passo:48vw}
+ .pilha .case.puxado .cena{left:calc(var(--d)*-48vw)}
  .pilha .case:not(.destaque) .abrir{opacity:0}
  .controle{margin-top:8vw}
  .setas{gap:6px}
@@ -296,3 +298,35 @@ dialog[data-case=ultimo] .previa img{object-fit:cover}
 .aguarda-som #abertura #ouvir:hover{color:var(--bg);background:var(--y)}
 #ouvir svg{width:1em;height:1em}
 .aguarda-som #abertura :is(div,i){display:none}
+.alto-falante{display:none}
+@media(max-width:820px){
+ #som :is(i,span),#som[aria-pressed=true] .mudo,#som[aria-pressed=false] .ondas{display:none}
+ #som:not([hidden]){width:44px;height:44px;padding:0;justify-content:center;top:9.5vw}
+ #som .alto-falante{display:block;width:21px;height:21px}
+ .pilha .case[inert]{visibility:hidden}
+}
+/* Abertura mobile — Frame 5 */
+#inicio .descer,#inicio .descer~i{display:none}
+@media(max-width:820px) and (orientation:portrait){
+ #inicio{margin-inline:9.4%;height:max(178vw,100svh);padding:0}
+ #inicio header,#inicio .titulo,#inicio .arte,#inicio .palco nav,#inicio .trilho{
+  position:absolute;left:50%;translate:-50% -50%;width:100%
+ }
+ #inicio header{top:8.65%;font-size:2.78vw}
+ #inicio #som:not([hidden]){top:8.7%}
+ #inicio .alto-falante{width:5vw;height:5vw}
+ #inicio .palco{display:block;min-height:0;padding:0}
+ #inicio .titulo{top:27.85%}
+ #inicio h1{display:block;text-align:center;font-size:13vw}
+ #inicio h1 span{display:flex;justify-content:center;line-height:1.15;overflow:hidden;margin-inline:-6%}
+ #inicio h1 b{flex:none;padding-right:.045em}
+ #inicio h1 span+span{font-size:27vw;letter-spacing:-.045em;line-height:.94}
+ #inicio .arte{top:57.7%;width:min(92vw,45svh)}
+ #inicio .palco nav{top:78.9%;font-size:3.05vw}
+ #inicio .trilho{top:90.6%;gap:1.6vw}
+ #inicio .trilho:before{display:none}
+ #inicio .trilho i,#inicio .descer~i{display:block;width:5.3vw}
+ #inicio .descer{display:grid;place-items:center;margin:auto;width:18vw;min-height:44px}
+ #inicio .descer svg{width:12vw}
+ #inicio .palco nav a{display:grid;place-items:center;min-height:44px}
+}

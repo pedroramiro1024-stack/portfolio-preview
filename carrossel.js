@@ -21,7 +21,9 @@
     pile.classList.toggle('escolhendo',i>=0);
     output.textContent=String(selected+1).padStart(2,'0')+' / 08   '+names[selected];
   }
+  const mobile=matchMedia('(max-width:820px)');
   let position=0,coast=0;
+  mobile.addEventListener('change',()=>layout(position));
   const wrap=n=>((n%cards.length)+cards.length)%cards.length;
   function layout(to){
     position=to;
@@ -35,7 +37,7 @@
       card.style.setProperty('--dist',Math.abs(d));
       card.style.setProperty('--ang',-d*7+'deg');
       card.style.setProperty('--ordem',5-Math.round(Math.abs(d)));
-      card.inert=Math.abs(d)>2.65;
+      card.inert=mobile.matches ? Math.abs(wrap(i-next+4)-4)>1 : Math.abs(d)>2.65;
       card.querySelector('.abrir')?.setAttribute('tabindex',i===index?'0':'-1');
     });
     if(changed && preview<0){preview=-2;highlight(-1)}
@@ -106,7 +108,7 @@
     coast=0;
     const held=e.target.closest('.case');
     touch={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,time:e.timeStamp,
-      velocity:0,start:position,held,step:parseFloat(getComputedStyle(pile).getPropertyValue('--passo'))*innerWidth/100};
+      finger:e.pointerType==='touch',velocity:0,start:position,held,step:parseFloat(getComputedStyle(pile).getPropertyValue('--passo'))*innerWidth/100};
   });
   window.addEventListener('pointermove',e=>{
     if(!touch||e.pointerId!==touch.id)return;
@@ -124,10 +126,10 @@
     touch.velocity=dt>100?speed:touch.velocity*.55+speed*.45;
     touch.lastX=e.clientX;
     touch.time=e.timeStamp;
-    const slack=Math.min(42,touch.step*.22);
-    const pull=slack*Math.tanh(dx/slack);
+    const slack=touch.finger?0:Math.min(42,touch.step*.22);
+    const pull=slack?slack*Math.tanh(dx/slack):0;
     pile.style.setProperty('--mao-x',pull+'px');
-    pile.style.setProperty('--mao-y',32*Math.tanh(dy/54)+'px');
+    pile.style.setProperty('--mao-y',touch.finger?'0px':32*Math.tanh(dy/54)+'px');
     if(Math.abs(dx)>slack*1.45 && preview>=0)highlight(-1);
     layout(touch.start-(dx-pull)/touch.step);
   });
@@ -146,7 +148,7 @@
       }else{
         highlight(-1);
         const momentum=e.type==='pointerup'?drag.velocity*Math.exp(-Math.max(0,e.timeStamp-drag.time)/90):0;
-        settle(momentum);
+        settle(drag.finger?Math.max(-.004,Math.min(.004,momentum)):momentum);
       }
       setTimeout(()=>{if(!touch)blockClick=false},320);
     }else if(pile.classList.contains('arrastando'))move(Math.round(position));
@@ -302,7 +304,8 @@
         try { history.pushState(null,'',a.hash); } catch { location.hash=a.hash; }
       }
       const fits=section.querySelector('.controle').getBoundingClientRect().bottom-section.getBoundingClientRect().top<=innerHeight;
-      (fits?section:pile).scrollIntoView({block:fits?'start':'center',behavior:'instant'});
+      const showHeading=!label||fits;
+      (showHeading?section:pile).scrollIntoView({block:showHeading?'start':'center',behavior:'instant'});
       section.tabIndex=-1;
       section.focus({preventScroll:true});
     });

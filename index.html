@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pedro Ramiro — Portfólio 2026</title>
 <link rel="stylesheet" href="estilo.css?v=2">
-<link rel="stylesheet" href="projetos.css?v=2">
+<link rel="stylesheet" href="projetos.css?v=4">
 <script>if((!location.hash || location.hash==='#inicio') && !matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.animate){document.documentElement.classList.add('intro-on');window.introGuard=setTimeout(()=>{document.documentElement.classList.remove('intro-on');document.querySelector('main')?.removeAttribute('inert')},7000)}</script>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -50,14 +50,14 @@
 </div></div>
 
 </section>
-<section id="projetos" aria-label="Projetos selecionados"><div class="linha"><h2>Projetos</h2><div class="trilho" aria-hidden="true"><i></i><i></i><i></i></div><a href="#inicio">Voltar ao topo <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V2M3 11 12 2 21 11"/></svg></a></div>
+<section id="projetos" class="sem-escolha" aria-label="Projetos selecionados"><div class="linha"><h2>Projetos</h2><div class="trilho" aria-hidden="true"><i></i><i></i><i></i></div><a href="#inicio">Voltar ao topo <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V2M3 11 12 2 21 11"/></svg></a></div>
 <nav id="areas" class="faixa" aria-label="Áreas de atuação">
 <a href="#arte"><span>1</span><b>Direção<br>de arte</b></a>
 <a href="#branding"><span>2</span><b>Branding</b></a>
 <a href="#ux"><span>3</span><b>UX/UI</b></a>
 <a href="#grafico"><span>4</span><b>Design<br>gráfico</b></a>
 </nav>
-<div class="pilha" aria-roledescription="carrossel" role="group" aria-label="Trabalhos">
+<div id="trabalhos" class="pilha" aria-roledescription="carrossel" role="group" aria-label="Trabalhos">
 <article id="arte" class="case" aria-labelledby="nome-arte">
 <div class="cena" data-index="01 / 08"><div class="copy"><small data-numero="01 / 08">Direção de arte</small><h3 id="nome-arte">Faça Sua Sorte</h3><p>Uma identidade para ocupar o palco.</p><button class="abrir" aria-haspopup="dialog"><span class="chamada">Ver projeto <b aria-hidden="true"><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4H20V19"/></svg></b></span></button></div>
 <figure><img src="trabalhos/sorte.jpg" alt="Arte do evento Faça Sua Sorte"></figure></div>
@@ -178,7 +178,7 @@ if ('IntersectionObserver' in window && !motion.matches) {
     entrada.observe(link);
   });
 }</script>
-<script src="carrossel.js?v=3"></script><script src="som.js?v=2"></script>
+<script src="carrossel.js?v=4"></script><script src="som.js?v=2"></script>
 <script src="three.min.js"></script>
 <script src="marca-3d.js"></script>
 <script src="retrato-3d.js"></script>
